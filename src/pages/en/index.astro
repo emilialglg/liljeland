@@ -1,0 +1,136 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PlaceholderImage from "../../components/PlaceholderImage.astro";
+import GardenPlanBg from "../../components/GardenPlanBg.astro";
+import { t } from "../../i18n/strings";
+const lang = "en";
+const c = t[lang];
+---
+
+<Layout title="Liljeland — Garden design by Madeleine Gross Liljenström" lang={lang}>
+  <section class="relative min-h-[92vh] bg-moss overflow-hidden text-cream">
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-24 grid lg:grid-cols-12 gap-10 items-end min-h-[92vh]">
+      <div class="lg:col-span-7">
+        <div class="text-xs tracking-[0.4em] uppercase text-cream/60 mb-8">
+          Liljeland · Madeleine Gross Liljenström
+        </div>
+        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-cream leading-[0.95] italic">
+          {c.tagline}.
+        </h1>
+        <p class="mt-10 max-w-xl text-cream/80 text-lg leading-relaxed">
+          {c.heroIntro}
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="/en/portfolio" class="inline-flex items-center gap-2 bg-cream text-moss px-6 py-3 text-sm tracking-wide hover:bg-fennel transition-colors">
+            {c.heroCta} <span>→</span>
+          </a>
+          <a href="/en/contact" class="inline-flex items-center gap-2 border border-cream/60 text-cream px-6 py-3 text-sm tracking-wide hover:bg-cream hover:text-moss transition-colors">
+            {c.heroCtaSecondary}
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col items-start lg:items-end">
+        <GardenPlanBg stroke="#F0EAD8" widthCm={10} class="mb-6" />
+        <div class="text-[0.65rem] tracking-[0.35em] uppercase text-cream/50">
+          Garden plan · Sketch
+        </div>
+        <div class="font-serif italic text-xl text-cream/90 leading-snug max-w-xs mt-3 lg:text-right">
+          "A garden is never finished — it matures with me."
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-16 items-center">
+      <div class="lg:col-span-5">
+        <PlaceholderImage variant="moss" ratio="portrait" label="Liljeland · Studio" />
+      </div>
+      <div class="lg:col-span-7">
+        <div class="text-xs tracking-[0.3em] uppercase text-cedar mb-6">{c.aboutTitle}</div>
+        <h2 class="font-serif text-4xl md:text-5xl text-moss leading-tight max-w-xl">
+          I shape gardens with a feel for the place, the material and the passage of time.
+        </h2>
+        <p class="mt-8 text-moss/80 leading-relaxed max-w-xl">
+          {c.aboutLead} Every project starts with a conversation and a walk through the landscape — understanding what's already there before I add anything.
+        </p>
+        <a href="/en/about" class="inline-flex items-center gap-2 mt-8 text-cedar text-sm tracking-wide border-b border-cedar/40 hover:border-cedar pb-1">
+          About me <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-moss text-cream py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-xs tracking-[0.3em] uppercase text-fennel mb-6">{c.services}</div>
+      <h2 class="font-serif text-4xl md:text-5xl max-w-2xl leading-tight">
+        From first sketch to a garden that lives.
+      </h2>
+
+      <div class="mt-20 grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+        {[
+          { num: "01", title: "Garden design", desc: "Master plans and planting plans that belong to their place." },
+          { num: "02", title: "Build", desc: "Stonework, paths, terraces and walls executed with care." },
+          { num: "03", title: "Planting", desc: "Plants chosen for the Nordic climate — resilient, beautiful, perennial." },
+          { num: "04", title: "Care", desc: "Ongoing care that lets the garden mature over the years." },
+        ].map(s => (
+          <div class="border-t border-cream/20 pt-6">
+            <div class="text-xs tracking-[0.3em] text-fennel">{s.num}</div>
+            <h3 class="font-serif text-2xl mt-3">{s.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed opacity-80">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-end justify-between mb-16">
+        <div>
+          <div class="text-xs tracking-[0.3em] uppercase text-cedar mb-6">{c.portfolioTitle}</div>
+          <h2 class="font-serif text-4xl md:text-5xl text-moss max-w-xl leading-tight">
+            Selected projects from my work.
+          </h2>
+        </div>
+        <a href="/en/portfolio" class="hidden md:inline-flex items-center gap-2 text-cedar text-sm tracking-wide border-b border-cedar/40 hover:border-cedar pb-1">
+          Portfolio <span>→</span>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <a href="/en/portfolio" class="group block">
+          <PlaceholderImage variant="moss" ratio="landscape" label="Stone garden · Småland · 2024" />
+          <div class="mt-4 font-serif italic text-xl text-moss group-hover:text-cedar transition-colors">
+            The Stone Garden of Småland
+          </div>
+          <div class="text-sm text-moss/60">Design, build · 2024</div>
+        </a>
+        <a href="/en/portfolio" class="group block">
+          <PlaceholderImage variant="cedar" ratio="landscape" seed={3} label="Forest clearing · Värmland · 2023" />
+          <div class="mt-4 font-serif italic text-xl text-moss group-hover:text-cedar transition-colors">
+            The Forest Clearing
+          </div>
+          <div class="text-sm text-moss/60">Design, planting · 2023</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cedar text-cream py-32">
+    <div class="max-w-4xl mx-auto px-6 lg:px-10 text-center">
+      <div class="text-xs tracking-[0.4em] uppercase opacity-70 mb-6">Contact</div>
+      <h2 class="font-serif italic text-4xl md:text-6xl leading-tight">
+        Tell me about your garden.
+      </h2>
+      <p class="mt-8 opacity-80 max-w-xl mx-auto">
+        The first conversation is on me — so I can understand the place and what you're dreaming of.
+      </p>
+      <a href="/en/contact" class="inline-flex items-center gap-2 mt-10 bg-cream text-cedar px-8 py-3 text-sm tracking-wide hover:bg-fennel transition-colors">
+        Contact <span>→</span>
+      </a>
+    </div>
+  </section>
+</Layout>

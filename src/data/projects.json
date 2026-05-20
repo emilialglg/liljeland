@@ -1,0 +1,52 @@
+{
+  "projects": [
+    {
+      "title_sv": "Stenträdgården", "title_en": "The Stone Garden",
+      "location": "Småland", "year": "2024",
+      "type_sv": "Design · Anläggning", "type_en": "Design · Build",
+      "variant": "moss", "ratio": "landscape",
+      "desc_sv": "En stenig sluttning förvandlad till en serie terrasser med torrmurar och perenner som tål torka.",
+      "desc_en": "A stony slope transformed into a series of terraces with dry-stone walls and drought-tolerant perennials."
+    },
+    {
+      "title_sv": "Skogsgläntan", "title_en": "Forest Clearing",
+      "location": "Värmland", "year": "2023",
+      "type_sv": "Design · Plantering", "type_en": "Design · Planting",
+      "variant": "cedar", "ratio": "portrait",
+      "desc_sv": "En naturlik plantering under tallar — ormbunkar, vitsippor och ljus filtrerad genom kronor.",
+      "desc_en": "A naturalistic planting under pines — ferns, wood anemones and light filtered through the canopy."
+    },
+    {
+      "title_sv": "Stadsgården", "title_en": "City Garden",
+      "location": "Stockholm", "year": "2023",
+      "type_sv": "Design · Skötsel", "type_en": "Design · Care",
+      "variant": "fennel", "ratio": "landscape",
+      "desc_sv": "En liten innergård där varje kvadratmeter får arbeta — köksväxter, klätterväxter, en bänk.",
+      "desc_en": "A small inner courtyard where every square metre works — kitchen plants, climbers, a bench."
+    },
+    {
+      "title_sv": "Havsutsikten", "title_en": "Sea View",
+      "location": "Bohuslän", "year": "2022",
+      "type_sv": "Design · Anläggning", "type_en": "Design · Build",
+      "variant": "glacier", "ratio": "landscape",
+      "desc_sv": "Tåliga växter och liggande granit för en trädgård som möter Västerhavets vindar.",
+      "desc_en": "Hardy plants and laid granite for a garden facing the winds of the West Sea."
+    },
+    {
+      "title_sv": "Lantgården", "title_en": "The Farmstead",
+      "location": "Skåne", "year": "2022",
+      "type_sv": "Helhetsplan", "type_en": "Master plan",
+      "variant": "moss", "ratio": "portrait",
+      "desc_sv": "En helhetsplan för en gård i Österlen — köksträdgård, fruktträdgård och beteshagar.",
+      "desc_en": "A master plan for a farm in Österlen — kitchen garden, orchard and pasture."
+    },
+    {
+      "title_sv": "Köksträdgården", "title_en": "Kitchen Garden",
+      "location": "Uppland", "year": "2021",
+      "type_sv": "Design · Plantering", "type_en": "Design · Planting",
+      "variant": "cedar", "ratio": "landscape",
+      "desc_sv": "Sex odlingsbäddar med varma stenmurar och gångar av krossad kalksten.",
+      "desc_en": "Six growing beds with warm stone walls and crushed-limestone paths."
+    }
+  ]
+}

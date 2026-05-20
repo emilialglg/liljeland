@@ -1,0 +1,137 @@
+---
+interface Props {
+  label?: string;
+  variant?: "moss" | "fennel" | "cedar" | "glacier" | "cream";
+  ratio?: "square" | "portrait" | "landscape" | "wide";
+  caption?: string;
+  seed?: number;
+}
+const {
+  label = "",
+  variant = "moss",
+  ratio = "landscape",
+  caption,
+  seed = 1,
+} = Astro.props;
+
+const palette = {
+  moss:    { bg: "#4B4B30", ink: "#F0EAD8", wash: "#AFA857", text: "#F0EAD8" },
+  fennel:  { bg: "#AFA857", ink: "#4B4B30", wash: "#F0EAD8", text: "#4B4B30" },
+  cedar:   { bg: "#6F4128", ink: "#F0EAD8", wash: "#AFA857", text: "#F0EAD8" },
+  glacier: { bg: "#AEC7E0", ink: "#4B4B30", wash: "#F0EAD8", text: "#2A2A1F" },
+  cream:   { bg: "#F0EAD8", ink: "#4B4B30", wash: "#AFA857", text: "#4B4B30" },
+};
+
+const ratios = {
+  square: "aspect-square",
+  portrait: "aspect-[3/4]",
+  landscape: "aspect-[4/3]",
+  wide: "aspect-[16/9]",
+};
+
+const { bg, ink, wash, text } = palette[variant];
+
+// Pseudo-random per seed so different placeholders look distinct
+function rand(s: number) {
+  const x = Math.sin(s * 9999) * 10000;
+  return x - Math.floor(x);
+}
+
+const trees = Array.from({ length: 7 }).map((_, i) => ({
+  cx: 40 + rand(seed + i) * 320,
+  cy: 60 + rand(seed + i * 2) * 220,
+  r: 12 + rand(seed + i * 3) * 22,
+}));
+
+const beds = Array.from({ length: 3 }).map((_, i) => ({
+  x: 30 + i * 110 + rand(seed + i * 7) * 20,
+  y: 200 + rand(seed + i * 11) * 60,
+  w: 70 + rand(seed + i * 13) * 30,
+  h: 30 + rand(seed + i * 17) * 15,
+}));
+---
+
+<figure class={`relative overflow-hidden ${ratios[ratio]}`} style={`background-color: ${bg};`}>
+  <svg
+    class="absolute inset-0 w-full h-full"
+    viewBox="0 0 400 300"
+    preserveAspectRatio="xMidYMid slice"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <!-- Lawn wash -->
+    <path
+      d="M 40 60 Q 30 50 50 48 L 360 52 Q 372 56 370 70 L 372 240 Q 370 252 358 252 L 50 250 Q 36 248 38 236 Z"
+      fill={wash}
+      fill-opacity="0.22"
+    />
+
+    <!-- House -->
+    <rect x="150" y="120" width="90" height="60" fill={wash} fill-opacity="0.35" stroke={ink} stroke-width="1" stroke-opacity="0.6" />
+
+    <!-- Path -->
+    <g stroke={ink} stroke-width="0.5" stroke-opacity="0.5" fill="none">
+      <line x1="195" y1="180" x2="195" y2="260" />
+      <line x1="200" y1="180" x2="200" y2="260" />
+      {Array.from({ length: 8 }).map((_, i) => (
+        <line x1="192" y1={186 + i * 9} x2="203" y2={186 + i * 9} />
+      ))}
+    </g>
+
+    <!-- Garden beds -->
+    {beds.map((b) => (
+      <g>
+        <rect
+          x={b.x}
+          y={b.y}
+          width={b.w}
+          height={b.h}
+          rx="3"
+          fill={wash}
+          fill-opacity="0.3"
+          stroke={ink}
+          stroke-width="0.8"
+          stroke-opacity="0.6"
+        />
+        {Array.from({ length: 6 }).map((_, j) => (
+          <circle cx={b.x + 6 + j * 11} cy={b.y + b.h / 2} r="1.3" fill={ink} fill-opacity="0.5" />
+        ))}
+      </g>
+    ))}
+
+    <!-- Trees -->
+    {trees.map((t) => (
+      <g>
+        <circle cx={t.cx} cy={t.cy} r={t.r} fill={ink} fill-opacity="0.3" />
+        <circle cx={t.cx} cy={t.cy} r={t.r} fill="none" stroke={ink} stroke-width="0.8" stroke-opacity="0.7" />
+        <line x1={t.cx - 1} y1={t.cy - 1} x2={t.cx + 1} y2={t.cy + 1} stroke={ink} stroke-width="1" stroke-opacity="0.6" />
+      </g>
+    ))}
+
+    <!-- Boundary line -->
+    <path
+      d="M 30 40 Q 28 30 40 30 L 370 32 Q 380 34 380 44 L 380 256 Q 378 264 368 264 L 40 262 Q 30 260 30 250 Z"
+      fill="none"
+      stroke={ink}
+      stroke-width="1"
+      stroke-opacity="0.5"
+    />
+  </svg>
+
+  {label && (
+    <figcaption
+      class="absolute bottom-4 left-4 text-[0.65rem] tracking-[0.3em] uppercase z-10"
+      style={`color: ${text};`}
+    >
+      {label}
+    </figcaption>
+  )}
+
+  {caption && (
+    <div
+      class="absolute top-4 right-4 font-serif italic text-lg z-10"
+      style={`color: ${text};`}
+    >
+      {caption}
+    </div>
+  )}
+</figure>

@@ -1,0 +1,74 @@
+---
+import Logo from "./Logo.astro";
+import { nav, altPath, type Lang } from "../i18n/strings";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const items = nav[lang];
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const altKey = currentPath === "/" ? "/" : currentPath;
+const switchTo = altPath[altKey] ?? (lang === "sv" ? "/en/" : "/");
+const otherLang = lang === "sv" ? "EN" : "SV";
+---
+
+<header class="sticky top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur border-b border-moss/10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex items-center justify-between">
+    <Logo size="sm" variant="dark" />
+
+    <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide">
+      {
+        items.map((item) => {
+          const isActive =
+            currentPath === item.href.replace(/\/$/, "") ||
+            (item.href === "/" && currentPath === "/") ||
+            (item.href === "/en/" && currentPath === "/en");
+          return (
+            <a
+              href={item.href}
+              class={`hover:text-cedar transition-colors ${
+                isActive ? "text-cedar" : "text-moss"
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <a
+        href={switchTo}
+        class="ml-2 px-3 py-1 border border-moss/30 rounded-full text-xs tracking-widest text-moss hover:bg-moss hover:text-cream transition-colors"
+      >
+        {otherLang}
+      </a>
+    </nav>
+
+    <button
+      id="mobile-menu-button"
+      class="md:hidden text-moss"
+      aria-label="Menu"
+    >
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="3" y1="7" x2="21" y2="7" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="17" x2="21" y2="17" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-moss/10">
+    <div class="px-6 py-6 flex flex-col gap-4 text-moss">
+      {items.map((item) => <a href={item.href} class="text-lg">{item.label}</a>)}
+      <a href={switchTo} class="text-sm tracking-widest mt-2 opacity-70">
+        {otherLang === "EN" ? "Switch to English" : "Byt till svenska"}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-button");
+  const menu = document.getElementById("mobile-menu");
+  btn?.addEventListener("click", () => menu?.classList.toggle("hidden"));
+</script>

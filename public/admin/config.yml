@@ -1,0 +1,153 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+locale: "sv"
+
+collections:
+  - name: "site"
+    label: "Sidinställningar"
+    files:
+      - file: "src/data/site.json"
+        label: "Varumärke & kontakt"
+        name: "site"
+        format: "json"
+        fields:
+          - { label: "Varumärke", name: "brand", widget: "string" }
+          - { label: "Ägare (visas under varumärket)", name: "owner", widget: "string" }
+          - { label: "Grundad år", name: "founded", widget: "number", required: false }
+          - label: "Kontakt"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "E-post", name: "email", widget: "string" }
+              - { label: "Telefon", name: "phone", widget: "string" }
+              - { label: "Plats (svenska)", name: "location_sv", widget: "string" }
+              - { label: "Plats (engelska)", name: "location_en", widget: "string" }
+              - { label: "Studionamn", name: "studio_name", widget: "string" }
+          - label: "Sociala medier"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "Instagram-länk", name: "instagram", widget: "string", required: false }
+              - { label: "Pinterest-länk", name: "pinterest", widget: "string", required: false }
+          - label: "Ämnesval i kontaktformulär (svenska)"
+            name: "contact_topics_sv"
+            widget: "list"
+            field: { label: "Ämne", name: "topic", widget: "string" }
+          - label: "Subject options in contact form (English)"
+            name: "contact_topics_en"
+            widget: "list"
+            field: { label: "Subject", name: "topic", widget: "string" }
+
+      - file: "src/data/copy.json"
+        label: "Sidtexter"
+        name: "copy"
+        format: "json"
+        fields:
+          - label: "Svenska texter"
+            name: "sv"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Tagline (under loggan)", name: "tagline", widget: "string" }
+              - { label: "Hero-intro", name: "hero_intro", widget: "text" }
+              - { label: "Hero-citat", name: "hero_quote", widget: "string" }
+              - { label: "Hem · Om-rubrik", name: "home_about_heading", widget: "text" }
+              - { label: "Hem · Om-text", name: "home_about_intro", widget: "text" }
+              - { label: "Hem · Tjänster-rubrik", name: "home_services_heading", widget: "string" }
+              - { label: "Hem · Portfolio-rubrik", name: "home_portfolio_heading", widget: "string" }
+              - { label: "Hem · CTA-rubrik", name: "home_cta_heading", widget: "string" }
+              - { label: "Hem · CTA-text", name: "home_cta_intro", widget: "text" }
+              - { label: "Om · H1", name: "about_h1", widget: "text" }
+              - { label: "Om · Lead", name: "about_lead", widget: "text" }
+              - { label: "Om · Paragraf 1", name: "about_body_1", widget: "text" }
+              - { label: "Om · Paragraf 2", name: "about_body_2", widget: "text" }
+              - { label: "Portfolio · H1", name: "portfolio_h1", widget: "string" }
+              - { label: "Portfolio · Intro", name: "portfolio_intro", widget: "text" }
+              - { label: "Kurser · H1", name: "courses_h1", widget: "string" }
+              - { label: "Kurser · Intro", name: "courses_intro", widget: "text" }
+              - { label: "Kontakt · H1", name: "contact_h1", widget: "string" }
+              - { label: "Kontakt · Intro", name: "contact_intro", widget: "text" }
+              - { label: "Kontakt · Formulärrubrik", name: "contact_form_heading", widget: "string" }
+          - label: "English copy"
+            name: "en"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Tagline", name: "tagline", widget: "string" }
+              - { label: "Hero intro", name: "hero_intro", widget: "text" }
+              - { label: "Hero quote", name: "hero_quote", widget: "string" }
+              - { label: "Home · About heading", name: "home_about_heading", widget: "text" }
+              - { label: "Home · About intro", name: "home_about_intro", widget: "text" }
+              - { label: "Home · Services heading", name: "home_services_heading", widget: "string" }
+              - { label: "Home · Portfolio heading", name: "home_portfolio_heading", widget: "string" }
+              - { label: "Home · CTA heading", name: "home_cta_heading", widget: "string" }
+              - { label: "Home · CTA intro", name: "home_cta_intro", widget: "text" }
+              - { label: "About · H1", name: "about_h1", widget: "text" }
+              - { label: "About · Lead", name: "about_lead", widget: "text" }
+              - { label: "About · Body 1", name: "about_body_1", widget: "text" }
+              - { label: "About · Body 2", name: "about_body_2", widget: "text" }
+              - { label: "Portfolio · H1", name: "portfolio_h1", widget: "string" }
+              - { label: "Portfolio · Intro", name: "portfolio_intro", widget: "text" }
+              - { label: "Courses · H1", name: "courses_h1", widget: "string" }
+              - { label: "Courses · Intro", name: "courses_intro", widget: "text" }
+              - { label: "Contact · H1", name: "contact_h1", widget: "string" }
+              - { label: "Contact · Intro", name: "contact_intro", widget: "text" }
+              - { label: "Contact · Form heading", name: "contact_form_heading", widget: "string" }
+
+      - file: "src/data/projects.json"
+        label: "Portfolio-projekt"
+        name: "projects"
+        format: "json"
+        fields:
+          - label: "Projekt"
+            name: "projects"
+            widget: "list"
+            fields:
+              - { label: "Titel (svenska)", name: "title_sv", widget: "string" }
+              - { label: "Titel (engelska)", name: "title_en", widget: "string" }
+              - { label: "Plats", name: "location", widget: "string" }
+              - { label: "År", name: "year", widget: "string" }
+              - { label: "Typ (svenska, t.ex. Design · Anläggning)", name: "type_sv", widget: "string" }
+              - { label: "Typ (engelska)", name: "type_en", widget: "string" }
+              - label: "Färgton"
+                name: "variant"
+                widget: "select"
+                options: ["moss", "fennel", "cedar", "glacier", "cream"]
+                default: "moss"
+              - label: "Bildformat"
+                name: "ratio"
+                widget: "select"
+                options: ["square", "portrait", "landscape", "wide"]
+                default: "landscape"
+              - { label: "Beskrivning (svenska)", name: "desc_sv", widget: "text" }
+              - { label: "Beskrivning (engelska)", name: "desc_en", widget: "text" }
+
+      - file: "src/data/courses.json"
+        label: "Kurser"
+        name: "courses"
+        format: "json"
+        fields:
+          - label: "Kurser"
+            name: "courses"
+            widget: "list"
+            fields:
+              - { label: "Titel (svenska)", name: "title_sv", widget: "string" }
+              - { label: "Titel (engelska)", name: "title_en", widget: "string" }
+              - { label: "När (svenska)", name: "when_sv", widget: "string" }
+              - { label: "När (engelska)", name: "when_en", widget: "string" }
+              - { label: "Plats (svenska)", name: "where_sv", widget: "string" }
+              - { label: "Plats (engelska)", name: "where_en", widget: "string" }
+              - { label: "Pris (svenska)", name: "price_sv", widget: "string" }
+              - { label: "Pris (engelska)", name: "price_en", widget: "string" }
+              - { label: "Beskrivning (svenska)", name: "desc_sv", widget: "text" }
+              - { label: "Beskrivning (engelska)", name: "desc_en", widget: "text" }
+              - label: "Färgton"
+                name: "variant"
+                widget: "select"
+                options: ["moss", "fennel", "cedar", "glacier", "cream"]
+                default: "moss"

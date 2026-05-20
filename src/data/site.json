@@ -1,0 +1,28 @@
+{
+  "brand": "Liljeland",
+  "owner": "Madeleine Gross Liljenström",
+  "founded": 1998,
+  "contact": {
+    "email": "madeleine@liljeland.se",
+    "phone": "+46 70 000 00 00",
+    "location_sv": "Sverige",
+    "location_en": "Sweden",
+    "studio_name": "Liljeland"
+  },
+  "social": {
+    "instagram": "",
+    "pinterest": ""
+  },
+  "contact_topics_sv": [
+    "Trädgårdsplanering",
+    "Kurser",
+    "Föreläsning",
+    "Övrigt"
+  ],
+  "contact_topics_en": [
+    "Garden planning",
+    "Courses",
+    "Lecture",
+    "Other"
+  ]
+}

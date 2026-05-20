@@ -1,0 +1,53 @@
+---
+import { t, nav, type Lang } from "../i18n/strings";
+import site from "../data/site.json";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const items = nav[lang];
+const year = new Date().getFullYear();
+const location = lang === "sv" ? site.contact.location_sv : site.contact.location_en;
+---
+
+<footer class="bg-moss text-cream mt-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 grid md:grid-cols-3 gap-12">
+    <div>
+      <div class="font-serif italic text-4xl leading-none">{site.brand}.</div>
+      <div class="text-[0.7rem] tracking-[0.3em] uppercase opacity-70 mt-3">{site.owner}</div>
+      <p class="mt-6 text-sm leading-relaxed opacity-80 max-w-xs">
+        {t[lang].tagline}
+      </p>
+    </div>
+
+    <div>
+      <div class="text-xs tracking-[0.25em] uppercase opacity-60 mb-4">
+        {lang === "sv" ? "Navigera" : "Navigate"}
+      </div>
+      <ul class="space-y-2 text-sm">
+        {items.map((item) => (
+          <li><a href={item.href} class="hover:text-fennel transition-colors">{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <div class="text-xs tracking-[0.25em] uppercase opacity-60 mb-4">
+        {lang === "sv" ? "Kontakt" : "Contact"}
+      </div>
+      <ul class="space-y-2 text-sm opacity-90">
+        <li><a href={`mailto:${site.contact.email}`} class="hover:text-fennel transition-colors">{site.contact.email}</a></li>
+        <li>{site.contact.phone}</li>
+        <li>{location}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-cream/10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex justify-between text-xs opacity-60">
+      <span>© {year} {site.brand} · {site.owner}</span>
+      <span>{t[lang].rights}</span>
+    </div>
+  </div>
+</footer>

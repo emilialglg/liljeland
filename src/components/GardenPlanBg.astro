@@ -1,0 +1,186 @@
+---
+interface Props {
+  stroke?: string;
+  widthCm?: number;
+  class?: string;
+}
+const {
+  stroke = "#4B4B30",
+  widthCm = 10,
+  class: className = "",
+} = Astro.props;
+
+const widthPx = Math.round(widthCm * 37.8);
+const filterId = `hand-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 1600 900"
+  xmlns="http://www.w3.org/2000/svg"
+  style={`width: ${widthPx}px; height: auto; color: ${stroke};`}
+  aria-hidden="true"
+>
+  <defs>
+    <!-- Hand-drawn wobble filter: turbulence displaces the strokes -->
+    <filter id={filterId} x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id={`${filterId}-soft`} x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+
+  <!-- Whole sketch gets the hand-drawn wobble -->
+  <g
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter={`url(#${filterId})`}
+  >
+    <!-- Property boundary -->
+    <path d="M 50 45 L 1550 38 L 1572 855 L 70 873 Z" stroke-width="3" />
+
+    <!-- House footprint -->
+    <path d="M 540 290 L 758 295 L 762 700 L 545 705 Z" stroke-width="3" />
+    <path d="M 640 700 L 700 700 L 700 730 L 640 730 Z" stroke-width="2" />
+
+    <!-- Lawn outlines -->
+    <path d="M 60 460 L 380 450 L 380 855 L 65 855 Z" stroke-width="1.8" />
+    <path d="M 760 480 L 1540 485 L 1540 855 L 758 855 Z" stroke-width="1.8" />
+    <path d="M 80 50 L 500 55 L 500 282 L 78 280 Z" stroke-width="1.8" />
+
+    <!-- Driveway / paving outlines -->
+    <path d="M 1280 50 L 1530 50 L 1535 230 L 1280 230 Z" stroke-width="1.5" />
+    <path d="M 540 60 L 760 60 L 765 270 L 540 275 Z" stroke-width="1.5" />
+    <path d="M 540 720 L 740 720 L 740 870 L 540 870 Z" stroke-width="1.5" />
+
+    <!-- Pond -->
+    <path d="M 1200 600 Q 1220 580 1260 585 Q 1310 595 1325 625 Q 1335 660 1305 685 Q 1265 700 1225 690 Q 1190 675 1190 640 Q 1185 615 1200 600 Z" stroke-width="2" />
+
+    <!-- Paths with hatching -->
+    <path d="M 650 280 L 650 50 M 660 280 L 660 50" stroke-width="1.2" />
+    {Array.from({ length: 18 }).map((_, i) => (
+      <line x1="645" y1={60 + i * 12} x2="665" y2={60 + i * 12} stroke-width="1" />
+    ))}
+    <path d="M 650 720 L 650 870 M 660 720 L 660 870" stroke-width="1.2" />
+    {Array.from({ length: 12 }).map((_, i) => (
+      <line x1="645" y1={730 + i * 11} x2="665" y2={730 + i * 11} stroke-width="1" />
+    ))}
+    <path d="M 770 500 L 1180 500 M 770 514 L 1180 514" stroke-width="1.2" />
+    {Array.from({ length: 28 }).map((_, i) => (
+      <line x1={780 + i * 14} y1="498" x2={780 + i * 14} y2="516" stroke-width="1" />
+    ))}
+
+    <!-- Hedge / fence ticks along boundary -->
+    {Array.from({ length: 60 }).map((_, i) => (
+      <line x1={70 + i * 25} y1="38" x2={70 + i * 25} y2="50" stroke-width="1" />
+    ))}
+    {Array.from({ length: 60 }).map((_, i) => (
+      <line x1={70 + i * 25} y1="855" x2={70 + i * 25} y2="870" stroke-width="1" />
+    ))}
+    {Array.from({ length: 32 }).map((_, i) => (
+      <line x1="44" y1={50 + i * 25} x2="56" y2={50 + i * 25} stroke-width="1" />
+    ))}
+    {Array.from({ length: 32 }).map((_, i) => (
+      <line x1="1565" y1={50 + i * 25} x2="1577" y2={50 + i * 25} stroke-width="1" />
+    ))}
+
+    <!-- Kitchen garden beds -->
+    <path d="M 100 80 L 215 82 L 215 160 L 100 158 Z" stroke-width="1.5" />
+    <path d="M 240 80 L 355 82 L 355 160 L 240 158 Z" stroke-width="1.5" />
+    <path d="M 100 170 L 215 172 L 215 250 L 100 248 Z" stroke-width="1.5" />
+    <path d="M 240 170 L 355 172 L 355 250 L 240 248 Z" stroke-width="1.5" />
+
+    <!-- Plant dots in beds -->
+    {Array.from({ length: 5 }).map((_, r) =>
+      Array.from({ length: 8 }).map((_, c) => (
+        <circle cx={110 + c * 13} cy={92 + r * 12} r="1.8" stroke-width="1" />
+      ))
+    )}
+    {Array.from({ length: 5 }).map((_, r) =>
+      Array.from({ length: 8 }).map((_, c) => (
+        <circle cx={250 + c * 13} cy={92 + r * 12} r="1.8" stroke-width="1" />
+      ))
+    )}
+    {Array.from({ length: 5 }).map((_, r) =>
+      Array.from({ length: 8 }).map((_, c) => (
+        <circle cx={110 + c * 13} cy={182 + r * 12} r="1.8" stroke-width="1" />
+      ))
+    )}
+    {Array.from({ length: 5 }).map((_, r) =>
+      Array.from({ length: 8 }).map((_, c) => (
+        <circle cx={250 + c * 13} cy={182 + r * 12} r="1.8" stroke-width="1" />
+      ))
+    )}
+
+    <!-- Perennial border -->
+    <path d="M 1490 65 L 1545 70 L 1545 482 L 1490 460 Z" stroke-width="1.5" />
+    {Array.from({ length: 30 }).map((_, i) => (
+      <circle cx={1505 + (i % 2) * 18} cy={85 + i * 13} r="2.5" stroke-width="1" />
+    ))}
+
+    <!-- Pergola -->
+    <rect x="900" y="290" width="240" height="180" stroke-width="1.5" />
+    {Array.from({ length: 8 }).map((_, i) => (
+      <line x1={910 + i * 30} y1="290" x2={910 + i * 30} y2="470" stroke-width="1" />
+    ))}
+    {Array.from({ length: 5 }).map((_, i) => (
+      <line x1="900" y1={300 + i * 38} x2="1140" y2={300 + i * 38} stroke-width="1" />
+    ))}
+
+    <!-- Big tree -->
+    <circle cx="1080" cy="730" r="58" stroke-width="2.2" />
+    <circle cx="1080" cy="730" r="40" stroke-width="1.2" />
+    <line x1="1072" y1="722" x2="1088" y2="738" stroke-width="1.4" />
+    <line x1="1088" y1="722" x2="1072" y2="738" stroke-width="1.4" />
+
+    <!-- Second tree -->
+    <circle cx="1380" cy="780" r="42" stroke-width="2" />
+    <circle cx="1380" cy="780" r="28" stroke-width="1.2" />
+    <line x1="1374" y1="774" x2="1386" y2="786" stroke-width="1.2" />
+    <line x1="1386" y1="774" x2="1374" y2="786" stroke-width="1.2" />
+
+    <!-- Left lawn trees -->
+    <circle cx="200" cy="700" r="30" stroke-width="1.7" />
+    <circle cx="160" cy="780" r="22" stroke-width="1.6" />
+    <circle cx="260" cy="800" r="26" stroke-width="1.6" />
+
+    <!-- Top edge trees -->
+    <circle cx="100" cy="80" r="18" stroke-width="1.5" />
+    <circle cx="450" cy="80" r="22" stroke-width="1.5" />
+    <circle cx="850" cy="100" r="20" stroke-width="1.5" />
+    <circle cx="1180" cy="95" r="24" stroke-width="1.5" />
+
+    <!-- Hedge row -->
+    {Array.from({ length: 12 }).map((_, i) => (
+      <circle cx={90 + i * 26} cy="855" r="13" stroke-width="1.3" />
+    ))}
+
+    <!-- Bench -->
+    <rect x="1440" y="610" width="60" height="14" stroke-width="1.2" />
+    <rect x="1440" y="630" width="60" height="14" stroke-width="1.2" />
+
+    <!-- Parked car -->
+    <rect x="1380" y="90" width="80" height="130" rx="14" stroke-width="1.5" />
+    <line x1="1380" y1="155" x2="1460" y2="155" stroke-width="1" />
+
+    <!-- Stepping stones -->
+    {[ [900,620], [950,650], [1000,665], [1050,685], [1100,690] ].map(([x,y]) => (
+      <ellipse cx={x} cy={y} rx="14" ry="10" stroke-width="1.2" />
+    ))}
+
+    <!-- Compass -->
+    <g transform="translate(1480,780)">
+      <circle cx="0" cy="0" r="26" stroke-width="1.3" />
+      <line x1="0" y1="-26" x2="0" y2="26" stroke-width="1.1" />
+      <line x1="-26" y1="0" x2="26" y2="0" stroke-width="1.1" />
+    </g>
+  </g>
+
+  <!-- N label, unfiltered so it stays legible -->
+  <text x="1480" y="748" font-family="Georgia, serif" font-style="italic" font-size="22" text-anchor="middle" fill="currentColor">N</text>
+</svg>

@@ -1,0 +1,100 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { t } from "../../i18n/strings";
+import copy from "../../data/copy.json";
+import site from "../../data/site.json";
+
+const lang = "en";
+const c = t[lang];
+const text = copy[lang];
+const phoneHref = "tel:" + site.contact.phone.replace(/\s+/g, "");
+---
+
+<Layout title="Contact — Liljeland" lang={lang}>
+  <section class="bg-cream pt-20 pb-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-xs tracking-[0.4em] uppercase text-cedar mb-6">{c.contactTitle}</div>
+      <h1 class="font-serif italic text-5xl md:text-7xl text-moss leading-[1] max-w-4xl">
+        {text.contact_h1}
+      </h1>
+      <p class="mt-8 max-w-2xl text-moss/80 leading-relaxed">
+        {text.contact_intro}
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-cream pb-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-16">
+      <aside class="lg:col-span-5 space-y-10">
+        <div>
+          <div class="text-xs tracking-[0.3em] uppercase text-cedar mb-3">Email</div>
+          <a href={`mailto:${site.contact.email}`} class="font-serif italic text-2xl text-moss hover:text-cedar transition-colors">
+            {site.contact.email}
+          </a>
+        </div>
+        <div>
+          <div class="text-xs tracking-[0.3em] uppercase text-cedar mb-3">Phone</div>
+          <a href={phoneHref} class="font-serif italic text-2xl text-moss hover:text-cedar transition-colors">
+            {site.contact.phone}
+          </a>
+        </div>
+        <div>
+          <div class="text-xs tracking-[0.3em] uppercase text-cedar mb-3">Studio</div>
+          <div class="font-serif italic text-2xl text-moss">
+            {site.contact.studio_name}<br />
+            {site.contact.location_en}
+          </div>
+        </div>
+        {(site.social.instagram || site.social.pinterest) && (
+          <div>
+            <div class="text-xs tracking-[0.3em] uppercase text-cedar mb-3">Follow</div>
+            <div class="flex gap-6 text-moss">
+              {site.social.instagram && <a href={site.social.instagram} class="hover:text-cedar transition-colors text-sm">Instagram</a>}
+              {site.social.pinterest && <a href={site.social.pinterest} class="hover:text-cedar transition-colors text-sm">Pinterest</a>}
+            </div>
+          </div>
+        )}
+      </aside>
+
+      <div class="lg:col-span-7">
+        <form name="contact" method="POST" data-netlify="true" class="bg-moss text-cream p-10 lg:p-14">
+          <input type="hidden" name="form-name" value="contact" />
+          <h2 class="font-serif italic text-3xl mb-8">{text.contact_form_heading}</h2>
+
+          <div class="space-y-6">
+            <label class="block">
+              <span class="text-xs tracking-[0.25em] uppercase opacity-70">Name</span>
+              <input type="text" name="name" required placeholder={c.namePlaceholder}
+                class="mt-2 w-full bg-transparent border-b border-cream/30 focus:border-fennel py-3 outline-none placeholder:text-cream/40" />
+            </label>
+
+            <label class="block">
+              <span class="text-xs tracking-[0.25em] uppercase opacity-70">Email</span>
+              <input type="email" name="email" required placeholder={c.emailPlaceholder}
+                class="mt-2 w-full bg-transparent border-b border-cream/30 focus:border-fennel py-3 outline-none placeholder:text-cream/40" />
+            </label>
+
+            <label class="block">
+              <span class="text-xs tracking-[0.25em] uppercase opacity-70">Subject</span>
+              <select name="topic"
+                class="mt-2 w-full bg-moss border-b border-cream/30 focus:border-fennel py-3 outline-none text-cream">
+                {site.contact_topics_en.map(topic => <option>{topic}</option>)}
+              </select>
+            </label>
+
+            <label class="block">
+              <span class="text-xs tracking-[0.25em] uppercase opacity-70">Message</span>
+              <textarea name="message" rows="5" required placeholder={c.messagePlaceholder}
+                class="mt-2 w-full bg-transparent border-b border-cream/30 focus:border-fennel py-3 outline-none placeholder:text-cream/40 resize-none"></textarea>
+            </label>
+
+            <button type="submit"
+              class="mt-4 inline-flex items-center gap-2 bg-fennel text-moss px-8 py-3 text-sm tracking-wide hover:bg-cream transition-colors">
+              {c.send} <span>→</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>

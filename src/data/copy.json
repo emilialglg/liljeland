@@ -1,0 +1,58 @@
+{
+  "sv": {
+    "tagline": "Trädgårdsdesign med rötter i landskapet",
+    "hero_intro": "Jag formar trädgårdar som hör hemma där de växer — varsamt, tåligt och med en känsla för platsen.",
+    "hero_quote": "En trädgård är aldrig färdig — den mognar med mig.",
+
+    "home_about_heading": "Jag formar trädgårdar med en känsla för platsen, materialet och tiden.",
+    "home_about_intro": "Liljeland är min trädgårdspraktik. Jag arbetar med design, anläggning och skötsel av trädgårdar och utemiljöer i Sverige. Varje projekt börjar med ett samtal och en vandring i landskapet — för att förstå vad som redan finns innan jag lägger till.",
+
+    "home_services_heading": "Från första skiss till en trädgård som lever.",
+    "home_portfolio_heading": "Utvalda projekt från mitt arbete.",
+    "home_cta_heading": "Berätta om din trädgård.",
+    "home_cta_intro": "Första samtalet är utan kostnad — för att förstå platsen och vad du drömmer om.",
+
+    "about_h1": "En egen praktik med rötter i det svenska landskapet.",
+    "about_lead": "Liljeland började i min egen köksträdgård och har sedan dess vuxit till en praktik som arbetar med trädgårdar över hela Sverige.",
+    "about_body_1": "Jag tror på trädgårdar som mognar långsamt. På växter som hör hemma där de planteras. På sten som hämtas så nära som möjligt, och på material som åldras vackert.",
+    "about_body_2": "Mitt arbete sträcker sig från små stadsträdgårdar till större gårdar och kursverksamhet. Oavsett skala är förhållningssättet detsamma — jag börjar med att lyssna på platsen.",
+
+    "portfolio_h1": "Trädgårdar jag format genom åren.",
+    "portfolio_intro": "Ett urval av trädgårdar jag format genom åren. Varje projekt är ett samarbete mellan plats, beställare och mina händer.",
+
+    "courses_h1": "Lär dig forma din egen trädgård.",
+    "courses_intro": "Lär dig att läsa platsen, välja växter och bygga en trädgård som mognar vackert. Mina kurser hålls i mindre grupper hos mig på Liljeland, med tid för både teori och händerna i jorden.",
+
+    "contact_h1": "Berätta om din trädgård.",
+    "contact_intro": "Hör av dig så pratar vi om din trädgård. Första samtalet är utan kostnad.",
+    "contact_form_heading": "Skriv till mig"
+  },
+  "en": {
+    "tagline": "Garden design rooted in the landscape",
+    "hero_intro": "I shape gardens that belong where they grow — gently, resiliently, with a feel for the place.",
+    "hero_quote": "A garden is never finished — it matures with me.",
+
+    "home_about_heading": "I shape gardens with a feel for the place, the material and the passage of time.",
+    "home_about_intro": "Liljeland is my garden practice. I work with design, build and care of gardens and outdoor spaces across Sweden. Every project starts with a conversation and a walk through the landscape — understanding what's already there before I add anything.",
+
+    "home_services_heading": "From first sketch to a garden that lives.",
+    "home_portfolio_heading": "Selected projects from my work.",
+    "home_cta_heading": "Tell me about your garden.",
+    "home_cta_intro": "The first conversation is on me — so I can understand the place and what you're dreaming of.",
+
+    "about_h1": "An independent practice rooted in the Swedish landscape.",
+    "about_lead": "Liljeland began in my own kitchen garden and has since grown into a practice working with gardens across Sweden.",
+    "about_body_1": "I believe in gardens that mature slowly. In plants that belong where they are planted. In stone sourced as close as possible, and in materials that age beautifully.",
+    "about_body_2": "My work spans small city gardens, larger country estates and my own course programme. Whatever the scale, the approach is the same — I begin by listening to the place.",
+
+    "portfolio_h1": "Gardens I've shaped over the years.",
+    "portfolio_intro": "A selection of gardens I have shaped over the years. Each project is a collaboration between place, client and my own hands.",
+
+    "courses_h1": "Learn to shape your own garden.",
+    "courses_intro": "Learn to read the site, choose plants and build a garden that matures beautifully. My courses are held in small groups at Liljeland, with time for both theory and hands in the soil.",
+
+    "contact_h1": "Tell me about your garden.",
+    "contact_intro": "Reach out and let's talk about your garden. The first conversation is on me.",
+    "contact_form_heading": "Write to me"
+  }
+}

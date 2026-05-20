@@ -1,0 +1,55 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PlaceholderImage from "../../components/PlaceholderImage.astro";
+import { t } from "../../i18n/strings";
+import copy from "../../data/copy.json";
+import projectsData from "../../data/projects.json";
+
+const lang = "en";
+const c = t[lang];
+const text = copy[lang];
+const projects = projectsData.projects;
+---
+
+<Layout title="Portfolio — Liljeland" lang={lang}>
+  <section class="bg-cream pt-20 pb-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-xs tracking-[0.4em] uppercase text-cedar mb-6">{c.portfolioTitle}</div>
+      <h1 class="font-serif italic text-5xl md:text-7xl text-moss leading-[1] max-w-4xl">
+        {text.portfolio_h1}
+      </h1>
+      <p class="mt-8 max-w-2xl text-moss/80 leading-relaxed">
+        {text.portfolio_intro}
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-cream pb-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+      {projects.map((p, i) => (
+        <article class="group">
+          <PlaceholderImage variant={p.variant as any} ratio={p.ratio as any} seed={i + 1} label={`${p.location} · ${p.year}`} />
+          <div class="mt-6">
+            <div class="text-xs tracking-[0.3em] uppercase text-cedar">{p.type_en}</div>
+            <h2 class="font-serif italic text-2xl text-moss mt-2 group-hover:text-cedar transition-colors">
+              {p.title_en}
+            </h2>
+            <div class="text-sm text-moss/60 mt-1">{p.location} · {p.year}</div>
+            <p class="mt-3 text-sm text-moss/80 leading-relaxed">{p.desc_en}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-fennel py-24">
+    <div class="max-w-4xl mx-auto px-6 lg:px-10 text-center">
+      <h2 class="font-serif italic text-4xl md:text-5xl text-moss leading-tight">
+        Want to see your project here one day?
+      </h2>
+      <a href="/en/contact" class="inline-flex items-center gap-2 mt-10 bg-moss text-cream px-8 py-3 text-sm tracking-wide hover:bg-cedar transition-colors">
+        Contact <span>→</span>
+      </a>
+    </div>
+  </section>
+</Layout>

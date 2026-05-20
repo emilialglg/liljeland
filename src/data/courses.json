@@ -1,0 +1,31 @@
+{
+  "courses": [
+    {
+      "title_sv": "Att läsa platsen", "title_en": "Reading the place",
+      "when_sv": "Helgkurs · Vår 2026", "when_en": "Weekend course · Spring 2026",
+      "where_sv": "Liljeland, Sverige", "where_en": "Liljeland, Sweden",
+      "price_sv": "2 800 kr", "price_en": "2,800 SEK",
+      "desc_sv": "En grundkurs i att förstå sin trädgård. Vi går igenom jord, ljus, vind, mikroklimat och hur platsen formar växtvalen.",
+      "desc_en": "A foundation course in understanding your garden. We cover soil, light, wind, microclimates and how the place shapes plant choices.",
+      "variant": "moss"
+    },
+    {
+      "title_sv": "Perenna planteringar", "title_en": "Perennial plantings",
+      "when_sv": "Tvådagars · Sommar 2026", "when_en": "Two-day course · Summer 2026",
+      "where_sv": "Liljeland, Sverige", "where_en": "Liljeland, Sweden",
+      "price_sv": "3 600 kr", "price_en": "3,600 SEK",
+      "desc_sv": "En djupdykning i tåliga perenner för det svenska klimatet. Komposition, rytm och plantering som mognar.",
+      "desc_en": "A deep dive into hardy perennials for the Swedish climate. Composition, rhythm and planting that matures.",
+      "variant": "fennel"
+    },
+    {
+      "title_sv": "Stensättning för trädgården", "title_en": "Stonework for the garden",
+      "when_sv": "Workshop · Höst 2026", "when_en": "Workshop · Autumn 2026",
+      "where_sv": "Liljeland, Sverige", "where_en": "Liljeland, Sweden",
+      "price_sv": "2 400 kr", "price_en": "2,400 SEK",
+      "desc_sv": "Praktisk workshop i torrmurar, stensatta gångar och trappor — material, verktyg och teknik.",
+      "desc_en": "Hands-on workshop in dry-stone walls, paved paths and steps — material, tools and technique.",
+      "variant": "cedar"
+    }
+  ]
+}

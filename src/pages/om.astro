@@ -1,0 +1,100 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PlaceholderImage from "../components/PlaceholderImage.astro";
+import { t } from "../i18n/strings";
+const lang = "sv";
+const c = t[lang];
+---
+
+<Layout title="Om mig — Liljeland" lang={lang}>
+  <!-- Header -->
+  <section class="bg-cream pt-20 pb-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-xs tracking-[0.4em] uppercase text-cedar mb-6">{c.aboutTitle}</div>
+      <h1 class="font-serif italic text-5xl md:text-7xl text-moss leading-[1] max-w-4xl">
+        En egen praktik med rötter i det svenska landskapet.
+      </h1>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="bg-cream pb-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-5">
+        <PlaceholderImage variant="moss" ratio="portrait" label="Madeleine · Liljeland" />
+      </div>
+      <div class="lg:col-span-7 space-y-6 text-moss/80 leading-relaxed">
+        <p class="text-2xl font-serif italic text-moss leading-snug">
+          Liljeland började i min egen köksträdgård och har sedan dess vuxit till en praktik som arbetar med trädgårdar över hela Sverige.
+        </p>
+        <p>
+          Jag tror på trädgårdar som mognar långsamt. På växter som hör hemma där de planteras. På sten som hämtas så nära som möjligt, och på material som åldras vackert.
+        </p>
+        <p>
+          Mitt arbete sträcker sig från små stadsträdgårdar till större gårdar och kursverksamhet. Oavsett skala är förhållningssättet detsamma — jag börjar med att lyssna på platsen.
+        </p>
+        <p class="font-serif italic text-moss text-lg pt-4">
+          — Madeleine Gross Liljenström
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="bg-moss text-cream py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-xs tracking-[0.3em] uppercase text-fennel mb-6">Värderingar</div>
+      <h2 class="font-serif text-4xl md:text-5xl max-w-2xl leading-tight">
+        Det jag håller fast vid.
+      </h2>
+
+      <div class="mt-20 grid md:grid-cols-3 gap-12">
+        {[
+          {
+            title: "Platsens språk",
+            desc: "Jag börjar med vad som redan finns — jorden, ljuset, vinden, vyerna — och bygger vidare därifrån."
+          },
+          {
+            title: "Tåliga val",
+            desc: "Växter och material som klarar det nordiska klimatet och som mognar med tiden istället för att förfalla."
+          },
+          {
+            title: "Långsam estetik",
+            desc: "Trädgårdar är inte produkter. De är levande system som blir vackrare med varje säsong."
+          }
+        ].map(v => (
+          <div>
+            <h3 class="font-serif italic text-3xl text-fennel">{v.title}</h3>
+            <p class="mt-4 text-sm leading-relaxed opacity-80">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="bg-cream py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-xs tracking-[0.3em] uppercase text-cedar mb-6">{c.process}</div>
+      <h2 class="font-serif text-4xl md:text-5xl text-moss max-w-2xl leading-tight">
+        Från första samtal till färdig trädgård.
+      </h2>
+
+      <div class="mt-20 grid md:grid-cols-2 lg:grid-cols-5 gap-8">
+        {[
+          { n: "01", t: "Samtal", d: "Vi träffas, jag lyssnar på dina drömmar och försöker förstå platsen." },
+          { n: "02", t: "Skiss", d: "Tidiga skisser och en känsla för riktningen." },
+          { n: "03", t: "Plan", d: "Helhetsplan och planteringsplan med detaljer." },
+          { n: "04", t: "Anläggning", d: "Stenarbete, plantering och färdigställande." },
+          { n: "05", t: "Mognad", d: "Skötsel och uppföljning genom årstiderna." },
+        ].map(p => (
+          <div class="border-t border-moss/20 pt-6">
+            <div class="text-xs tracking-[0.3em] text-cedar">{p.n}</div>
+            <h3 class="font-serif text-xl text-moss mt-3">{p.t}</h3>
+            <p class="mt-3 text-sm text-moss/70 leading-relaxed">{p.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

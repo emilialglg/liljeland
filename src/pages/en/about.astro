@@ -1,0 +1,87 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PlaceholderImage from "../../components/PlaceholderImage.astro";
+import { t } from "../../i18n/strings";
+const lang = "en";
+const c = t[lang];
+---
+
+<Layout title="About — Liljeland" lang={lang}>
+  <section class="bg-cream pt-20 pb-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-xs tracking-[0.4em] uppercase text-cedar mb-6">{c.aboutTitle}</div>
+      <h1 class="font-serif italic text-5xl md:text-7xl text-moss leading-[1] max-w-4xl">
+        An independent practice rooted in the Swedish landscape.
+      </h1>
+    </div>
+  </section>
+
+  <section class="bg-cream pb-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-5">
+        <PlaceholderImage variant="moss" ratio="portrait" label="Madeleine · Liljeland" />
+      </div>
+      <div class="lg:col-span-7 space-y-6 text-moss/80 leading-relaxed">
+        <p class="text-2xl font-serif italic text-moss leading-snug">
+          Liljeland began in my own kitchen garden and has since grown into a practice working with gardens across Sweden.
+        </p>
+        <p>
+          I believe in gardens that mature slowly. In plants that belong where they are planted. In stone sourced as close as possible, and in materials that age beautifully.
+        </p>
+        <p>
+          My work spans small city gardens, larger country estates and my own course programme. Whatever the scale, the approach is the same — I begin by listening to the place.
+        </p>
+        <p class="font-serif italic text-moss text-lg pt-4">
+          — Madeleine Gross Liljenström
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-moss text-cream py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-xs tracking-[0.3em] uppercase text-fennel mb-6">Values</div>
+      <h2 class="font-serif text-4xl md:text-5xl max-w-2xl leading-tight">
+        What I hold onto.
+      </h2>
+
+      <div class="mt-20 grid md:grid-cols-3 gap-12">
+        {[
+          { title: "The language of the place", desc: "I start with what's already there — the soil, the light, the wind, the views — and build from there." },
+          { title: "Resilient choices", desc: "Plants and materials that endure the Nordic climate and mature with time rather than decay." },
+          { title: "Slow aesthetics", desc: "Gardens aren't products. They are living systems that grow more beautiful with each season." },
+        ].map(v => (
+          <div>
+            <h3 class="font-serif italic text-3xl text-fennel">{v.title}</h3>
+            <p class="mt-4 text-sm leading-relaxed opacity-80">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-xs tracking-[0.3em] uppercase text-cedar mb-6">{c.process}</div>
+      <h2 class="font-serif text-4xl md:text-5xl text-moss max-w-2xl leading-tight">
+        From first conversation to finished garden.
+      </h2>
+
+      <div class="mt-20 grid md:grid-cols-2 lg:grid-cols-5 gap-8">
+        {[
+          { n: "01", t: "Conversation", d: "We meet, I listen to your dreams and get to know the place." },
+          { n: "02", t: "Sketch", d: "Early sketches and a sense of direction." },
+          { n: "03", t: "Plan", d: "Master plan and planting plan with details." },
+          { n: "04", t: "Build", d: "Stonework, planting and completion." },
+          { n: "05", t: "Maturity", d: "Care and follow-up through the seasons." },
+        ].map(p => (
+          <div class="border-t border-moss/20 pt-6">
+            <div class="text-xs tracking-[0.3em] text-cedar">{p.n}</div>
+            <h3 class="font-serif text-xl text-moss mt-3">{p.t}</h3>
+            <p class="mt-3 text-sm text-moss/70 leading-relaxed">{p.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

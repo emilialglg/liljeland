@@ -1,0 +1,68 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PlaceholderImage from "../../components/PlaceholderImage.astro";
+import { t } from "../../i18n/strings";
+import copy from "../../data/copy.json";
+import coursesData from "../../data/courses.json";
+
+const lang = "en";
+const c = t[lang];
+const text = copy[lang];
+const courses = coursesData.courses;
+---
+
+<Layout title="Courses — Liljeland" lang={lang}>
+  <section class="bg-cream pt-20 pb-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-xs tracking-[0.4em] uppercase text-cedar mb-6">{c.coursesTitle}</div>
+      <h1 class="font-serif italic text-5xl md:text-7xl text-moss leading-[1] max-w-4xl">
+        {text.courses_h1}
+      </h1>
+      <p class="mt-8 max-w-2xl text-moss/80 leading-relaxed">
+        {text.courses_intro}
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-cream pb-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 space-y-16">
+      {courses.map((course, i) => (
+        <article class={`grid lg:grid-cols-12 gap-10 items-center ${i % 2 === 1 ? "lg:[&>div:first-child]:order-2" : ""}`}>
+          <div class="lg:col-span-6">
+            <PlaceholderImage variant={course.variant as any} ratio="landscape" seed={i + 10} label={course.when_en} />
+          </div>
+          <div class="lg:col-span-6">
+            <div class="text-xs tracking-[0.3em] uppercase text-cedar mb-3">{course.when_en}</div>
+            <h2 class="font-serif italic text-4xl text-moss leading-tight">{course.title_en}</h2>
+            <p class="mt-6 text-moss/80 leading-relaxed">{course.desc_en}</p>
+
+            <dl class="mt-8 grid grid-cols-2 gap-y-3 gap-x-8 text-sm max-w-md">
+              <dt class="text-moss/60 uppercase tracking-wider text-xs">Location</dt>
+              <dd class="text-moss">{course.where_en}</dd>
+              <dt class="text-moss/60 uppercase tracking-wider text-xs">Price</dt>
+              <dd class="text-moss">{course.price_en}</dd>
+            </dl>
+
+            <a href="/en/contact" class="inline-flex items-center gap-2 mt-8 border-b border-cedar/40 hover:border-cedar pb-1 text-cedar text-sm tracking-wide">
+              Register interest <span>→</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-moss text-cream py-24">
+    <div class="max-w-4xl mx-auto px-6 lg:px-10 text-center">
+      <h2 class="font-serif italic text-4xl md:text-5xl leading-tight">
+        Looking for a course for your group or company?
+      </h2>
+      <p class="mt-6 opacity-80 max-w-xl mx-auto">
+        I offer tailored courses and talks for garden societies, companies and private groups.
+      </p>
+      <a href="/en/contact" class="inline-flex items-center gap-2 mt-10 bg-cream text-moss px-8 py-3 text-sm tracking-wide hover:bg-fennel transition-colors">
+        Contact <span>→</span>
+      </a>
+    </div>
+  </section>
+</Layout>
