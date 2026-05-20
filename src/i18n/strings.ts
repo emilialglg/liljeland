@@ -6,6 +6,7 @@ export const nav = {
     { label: "Om", href: "/om" },
     { label: "Portfolio", href: "/portfolio" },
     { label: "Kurser", href: "/kurser" },
+    { label: "Föreläsningar", href: "/forelasningar" },
     { label: "Kontakt", href: "/kontakt" },
   ],
   en: [
@@ -13,6 +14,7 @@ export const nav = {
     { label: "About", href: "/en/about" },
     { label: "Portfolio", href: "/en/portfolio" },
     { label: "Courses", href: "/en/courses" },
+    { label: "Lectures", href: "/en/lectures" },
     { label: "Contact", href: "/en/contact" },
   ],
 };
@@ -32,6 +34,9 @@ export const t = {
     coursesTitle: "Kurser & workshops",
     coursesLead:
       "Lär dig att läsa platsen, välja växter och bygga en trädgård som mognar vackert.",
+    lecturesTitle: "Föreläsningar",
+    lecturesLead:
+      "Inspirerande föreläsningar om trädgård, växter och landskap för föreningar, företag och bibliotek.",
     contactTitle: "Kontakt",
     contactLead:
       "Hör av dig så pratar vi om din trädgård. Första samtalet är utan kostnad.",
@@ -60,6 +65,9 @@ export const t = {
     coursesTitle: "Courses & workshops",
     coursesLead:
       "Learn to read the site, choose plants and build a garden that matures beautifully.",
+    lecturesTitle: "Lectures",
+    lecturesLead:
+      "Inspiring talks about gardens, plants and landscape for societies, companies and libraries.",
     contactTitle: "Contact",
     contactLead:
       "Reach out and let's talk about your garden. The first conversation is on me.",
@@ -81,10 +89,12 @@ export const altPath: Record<string, string> = {
   "/om": "/en/about",
   "/portfolio": "/en/portfolio",
   "/kurser": "/en/courses",
+  "/forelasningar": "/en/lectures",
   "/kontakt": "/en/contact",
   "/en/": "/",
   "/en/about": "/om",
   "/en/portfolio": "/portfolio",
   "/en/courses": "/kurser",
+  "/en/lectures": "/forelasningar",
   "/en/contact": "/kontakt",
 };

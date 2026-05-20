@@ -70,6 +70,8 @@ collections:
               - { label: "Portfolio · Intro", name: "portfolio_intro", widget: "text" }
               - { label: "Kurser · H1", name: "courses_h1", widget: "string" }
               - { label: "Kurser · Intro", name: "courses_intro", widget: "text" }
+              - { label: "Föreläsningar · H1", name: "lectures_h1", widget: "string" }
+              - { label: "Föreläsningar · Intro", name: "lectures_intro", widget: "text" }
               - { label: "Kontakt · H1", name: "contact_h1", widget: "string" }
               - { label: "Kontakt · Intro", name: "contact_intro", widget: "text" }
               - { label: "Kontakt · Formulärrubrik", name: "contact_form_heading", widget: "string" }
@@ -95,6 +97,8 @@ collections:
               - { label: "Portfolio · Intro", name: "portfolio_intro", widget: "text" }
               - { label: "Courses · H1", name: "courses_h1", widget: "string" }
               - { label: "Courses · Intro", name: "courses_intro", widget: "text" }
+              - { label: "Lectures · H1", name: "lectures_h1", widget: "string" }
+              - { label: "Lectures · Intro", name: "lectures_intro", widget: "text" }
               - { label: "Contact · H1", name: "contact_h1", widget: "string" }
               - { label: "Contact · Intro", name: "contact_intro", widget: "text" }
               - { label: "Contact · Form heading", name: "contact_form_heading", widget: "string" }
@@ -144,6 +148,29 @@ collections:
               - { label: "Plats (engelska)", name: "where_en", widget: "string" }
               - { label: "Pris (svenska)", name: "price_sv", widget: "string" }
               - { label: "Pris (engelska)", name: "price_en", widget: "string" }
+              - { label: "Beskrivning (svenska)", name: "desc_sv", widget: "text" }
+              - { label: "Beskrivning (engelska)", name: "desc_en", widget: "text" }
+              - label: "Färgton"
+                name: "variant"
+                widget: "select"
+                options: ["moss", "fennel", "cedar", "glacier", "cream"]
+                default: "moss"
+
+      - file: "src/data/lectures.json"
+        label: "Föreläsningar"
+        name: "lectures"
+        format: "json"
+        fields:
+          - label: "Föreläsningar"
+            name: "lectures"
+            widget: "list"
+            fields:
+              - { label: "Titel (svenska)", name: "title_sv", widget: "string" }
+              - { label: "Titel (engelska)", name: "title_en", widget: "string" }
+              - { label: "Längd (svenska, t.ex. 60 min · inkl. frågestund)", name: "duration_sv", widget: "string" }
+              - { label: "Längd (engelska)", name: "duration_en", widget: "string" }
+              - { label: "Målgrupp (svenska)", name: "audience_sv", widget: "string" }
+              - { label: "Målgrupp (engelska)", name: "audience_en", widget: "string" }
               - { label: "Beskrivning (svenska)", name: "desc_sv", widget: "text" }
               - { label: "Beskrivning (engelska)", name: "desc_en", widget: "text" }
               - label: "Färgton"

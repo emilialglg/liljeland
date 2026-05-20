@@ -1,0 +1,37 @@
+{
+  "lectures": [
+    {
+      "title_sv": "Tåliga växter för det nordiska klimatet",
+      "title_en": "Hardy plants for the Nordic climate",
+      "duration_sv": "60 min · inkl. frågestund",
+      "duration_en": "60 min · incl. Q&A",
+      "audience_sv": "Trädgårdsföreningar, bibliotek, hembygdsföreningar",
+      "audience_en": "Garden societies, libraries, local heritage groups",
+      "desc_sv": "En genomgång av perenner och vedartade växter som klarar den svenska vintern — och hur du komponerar med dem för en trädgård som mognar vackert.",
+      "desc_en": "A walk-through of perennials and woody plants that withstand the Swedish winter — and how to compose with them for a garden that matures beautifully.",
+      "variant": "moss"
+    },
+    {
+      "title_sv": "Att läsa platsen",
+      "title_en": "Reading the place",
+      "duration_sv": "45 min",
+      "duration_en": "45 min",
+      "audience_sv": "Företag, konferenser, studentgrupper",
+      "audience_en": "Companies, conferences, student groups",
+      "desc_sv": "Hur jag som trädgårdsdesigner arbetar — från första vandring i landskapet till färdig anläggning. En berättelse om varför platsens språk är utgångspunkten.",
+      "desc_en": "How I work as a garden designer — from the first walk through the landscape to the finished build. A story about why the language of the place is the starting point.",
+      "variant": "fennel"
+    },
+    {
+      "title_sv": "Sten, jord och vatten",
+      "title_en": "Stone, soil and water",
+      "duration_sv": "60 min",
+      "duration_en": "60 min",
+      "audience_sv": "Trädgårdsföreningar, fackhögskolor",
+      "audience_en": "Garden societies, vocational schools",
+      "desc_sv": "En föreläsning om de tre materialen som formar en trädgårds karaktär — hur jag väljer dem, var de hämtas, och hur de samspelar med växterna.",
+      "desc_en": "A talk on the three materials that shape a garden's character — how I choose them, where they come from, and how they interact with the plants.",
+      "variant": "cedar"
+    }
+  ]
+}
